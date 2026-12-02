@@ -1,7 +1,7 @@
-Admin:
+Admin 2:
     email: admin2@gmail.com
     jelszo: AdminUj123!
 
-Dolgozó:
+Dolgozó 2:
     email: dolgozo_2@gmai.com
     jelszo: Dolgozo123!

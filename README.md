@@ -1,46 +1,66 @@
 # AutoSzervizApp
-ASP.NET Core MVC alapú autószerviz-kezelő alkalmazás
 
-## Cél
+ASP.NET Core MVC-alapú, SQLite-adatbázist használó autószerviz-kezelő webalkalmazás.
 
-Az alkalmazás célja, hogy támogassa az ügyfelek, járművek, szervizidőpontok és munkalapok kezelését.
+## Mire használható?
 
-## Tervezett technológiák
+- Ügyfelek és járművek adatainak nyilvántartása.
+- Munkalapok létrehozása, megtekintése és szerkesztése.
+- Munkalapok keresése és szűrése rendszám, ügyfél, járműtípus, leírás vagy státusz alapján.
+- Munkalap-státusz frissítése és nyomtatható adatlap megnyitása.
+- Szerviztípusok és az alkalmazottak által beküldött új szerviztípus-javaslatok kezelése.
+- Admin és Employee szerepkörök, szerepköralapú hozzáférés-vezérléssel.
+- Főoldali műszerfal: aktív munkalapok, befejezett munkák összköltsége, ügyfelek és járművek száma.
 
-- C# (backend logika)
-- ASP.NET Core MVC (webes keretrendszer)
-- Entity Framework Core (adatbázis-kezelés)
-- SQLite (adatbázis)
-- ASP.NET Core Identity (bejelentkezés és jogosultságok)
-- Razor nézetek és HTML (felhasználói felület)
+## Technológiák
 
-## Tervezett fejlesztési lépések
+- .NET 10 és C#
+- ASP.NET Core MVC és Razor
+- Entity Framework Core
+- SQLite
+- ASP.NET Core Identity
+- Bootstrap
 
-- [ ] Alap projekt létrehozása
-- [ ] Adatmodell és adatbázis
-- [ ] Bejelentkezés és jogosultságok
-- [ ] Ügyfelek és járművek kezelése
-- [ ] Szervizidőpontok és jóváhagyás
-- [ ] Munkalapok és tételek
-- [ ] Dokumentáció és ellenőrzés
+## A projekt futtatása
 
-## Állapot
+A projekt gyökérmappájából (`AutoSzervizApp`) futtasd:
 
-A projekt újraépítése 2026. október 28-án kezdődött. 
+```powershell
+dotnet restore
+dotnet run --project src/AutoSzervizApp/AutoSzervizApp.csproj
+```
 
-## Architektúra és működés (MVC)
-- Models: Az adatszerkezeteket és az adatbázis tábláit írják le (ügyfelek, járművek, munkalapok).
-- Views: A böngészőben megjelenő felületek és űrlapok.
-- Controllers: A kéréseket feldolgozó és az üzleti logikát irányító vezérlők.
+A konzol kiírja a helyi webcímet. Nyisd meg ezt a címet böngészőben.
 
-## Felhasználói szerepkörök és jogosultságok
-A rendszer két fő szerepkört különböztet meg:
-1. Admin: Teljes hozzáféréssel rendelkezik.
-2. Employee (Alkalmazott): A napi szervizmunkát végzi.
+### Adatbázis-beállítás
 
-## Továbbfejlesztési ötletek
-- Online időpontfoglalási felület fejlesztése az ügyfelek számára.
-- Ügyféloldali portál kialakítása, ahol a tulajdonosok élőben láthatják a saját járművük szervizelési állapotát.
-- Részletes módosítási napló (Audit Log) bevezetése a teljes változástörténet nyomon követésére.
-- E-mailes értesítések küldése a státuszváltozásokról (pl. amikor elkészült az autó).
-- Statisztikai kimutatások és vezetői dashboard készítése a műhely működésének elemzéséhez/ellenőrzéséhez.
+A `src/AutoSzervizApp/appsettings.json` fájl a projektben lévő `src/AutoSzervizApp/AutoSzervizApp.db` adatbázist használja. Ha áthelyezed a projektet, az `AlapAdatbazisKapcsolat` elérési útját is igazítsd az új helyhez. Környezeti változóval is megadható:
+
+```powershell
+$env:ConnectionStrings__AlapAdatbazisKapcsolat = 'Data Source=D:/3_Felev/uzleti_alkalmazasok/PROJEKT_AUTOSZERVIZAPP/AutoSzervizApp/src/AutoSzervizApp/AutoSzervizApp.db'
+dotnet run --project src/AutoSzervizApp/AutoSzervizApp.csproj
+```
+
+A migrációk és az induláskori inicializálás a program indulásakor futnak le.
+
+## Kód felépítése
+
+- `src/AutoSzervizApp/Models`: ügyfél-, jármű-, munkalap-, szolgáltatás- és javaslatmodellek.
+- `src/AutoSzervizApp/Controllers`: a kéréseket feldolgozó vezérlők és üzleti műveletek.
+- `src/AutoSzervizApp/Views`: a Razor-alapú felhasználói felületek.
+- `src/AutoSzervizApp/Data`: az Entity Framework adatbázis-kapcsolata és inicializáló kódja.
+- `src/AutoSzervizApp/Migrations`: az adatbázis-szerkezet változásai.
+- `src/AutoSzervizApp/Areas/Identity`: bejelentkezési felületek.
+
+## Jogosultságok röviden
+
+Az Employee és Admin szerepkörű felhasználók munkalapokat kezelhetnek, munkalap-státuszt frissíthetnek és szerviztípus-javaslatot küldhetnek be. Az Admin ezen felül felhasználókat és szerepköröket, járműadatokat és szerviztípusokat kezelhet, valamint elbírálhatja a javaslatokat. Az ügyfelek módosítása és törlése, illetve a munkalapok törlése szintén adminisztrátori művelet.
+
+## Jelenlegi korlátok és következő lépések
+
+- A munkalap rendszámot és járműtípust tárol, de nincs közvetlen kapcsolatban a külön nyilvántartott járműrekorddal.
+- A munkatételek modellje és megjelenítése létezik, de a felületen jelenleg nincs tétellétrehozás és -szerkesztés; a munkalap költsége külön mező.
+- A munkalapoknál csak az utolsó módosítás ideje és felhasználója tárolódik, teljes változástörténet nem.
+- Az induláskori inicializálás minden indításkor hozzáadja a példa szerviztípusokat, így ismételt indításkor duplikáció keletkezhet. Érdemes az inicializálást ellenőrzéssel/idempotens módon megírni.
+- A fejlesztői adminfiók létrehozásához használt hitelesítő adatokat nem szabad éles környezetben a forráskódban tárolni; konfigurációból vagy titokkezelőből kell betölteni.
+- További fejlesztés lehet az ügyféloldali időpontfoglalás, e-mailes értesítés, automatikus összegszámítás és automatizált tesztelés.
