@@ -34,22 +34,13 @@ A konzol kiírja a helyi webcímet. Nyisd meg ezt a címet böngészőben.
 
 ### Adatbázis-beállítás
 
-<<<<<<< HEAD
-A `src/AutoSzervizApp/appsettings.json` fájl a projektben lévő `src/AutoSzervizApp/AutoSzervizApp.db` adatbázist használja. Ha áthelyezed a projektet, az `AlapAdatbazisKapcsolat` elérési útját is igazítsd az új helyhez. Környezeti változóval is megadható:
+Az adatbázis elérési útját az `src/AutoSzervizApp/appsettings.json` fájl `ConnectionStrings:AlapAdatbazisKapcsolat` beállítása adja meg. Ha a projektet másik mappába helyezed, ellenőrizd, hogy az útvonal a használni kívánt adatbázisfájlra mutat-e.
 
 ```powershell
-$env:ConnectionStrings__AlapAdatbazisKapcsolat = 'Data Source=D:/3_Felev/uzleti_alkalmazasok/PROJEKT_AUTOSZERVIZAPP/AutoSzervizApp/src/AutoSzervizApp/AutoSzervizApp.db'
-=======
-A kapcsolatot az `src/AutoSzervizApp/appsettings.json` fájl `ConnectionStrings:AlapAdatbazisKapcsolat` beállítása adja meg. A jelenlegi érték egy korábbi, másik mappára mutat, ezért indítás előtt állítsd be a saját adatbázisfájlod elérési útjára. Beállítható környezeti változóval is:
-
-```powershell
-$env:ConnectionStrings__AlapAdatbazisKapcsolat = 'Data Source=C:/utvonal/AutoSzervizApp.db'
->>>>>>> 1bc7c899a9a13ec40c56d684d20bce6edb249de1
 dotnet run --project src/AutoSzervizApp/AutoSzervizApp.csproj
 ```
 
 A migrációk és az induláskori inicializálás a program indulásakor futnak le.
-
 ## Kód felépítése
 
 - `src/AutoSzervizApp/Models`: ügyfél-, jármű-, munkalap-, szolgáltatás- és javaslatmodellek.
@@ -71,3 +62,4 @@ Az Employee és Admin szerepkörű felhasználók munkalapokat kezelhetnek, munk
 - Az induláskori inicializálás minden indításkor hozzáadja a példa szerviztípusokat, így ismételt indításkor duplikáció keletkezhet. Érdemes az inicializálást ellenőrzéssel/idempotens módon megírni.
 - A fejlesztői adminfiók létrehozásához használt hitelesítő adatokat nem szabad éles környezetben a forráskódban tárolni; konfigurációból vagy titokkezelőből kell betölteni.
 - További fejlesztés lehet az ügyféloldali időpontfoglalás, e-mailes értesítés, automatikus összegszámítás és automatizált tesztelés.
+
